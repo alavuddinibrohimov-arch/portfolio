@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alavuddin Ibrohimovning shaxsiy portfoliosi: buxgalteriya, moliyaviy nazorat va avtomatlashtirish.">
+  <title>Alavuddin Ibrohimov | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#asosiy">Asosiy mazmunga o'tish</a>
+
+  <header>
+    <nav aria-label="Asosiy menyu">
+      <a href="#hero">Alavuddin Ibrohimov</a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="asosiy-menyu" aria-expanded="false" aria-label="Menyuni ochish" hidden>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menyu</span>
+      </button>
+      <ul id="asosiy-menyu">
+        <li><a href="#hero">Bosh sahifa</a></li>
+        <li><a href="#men-haqimda">Men haqimda</a></li>
+        <li><a href="#loyihalar">Loyihalar</a></li>
+        <li><a href="#boglanish">Bog'lanish</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="asosiy">
+    <section id="hero" aria-labelledby="hero-sarlavha">
+      <h1 id="hero-sarlavha">Alavuddin Ibrohimov</h1>
+      <p>Buxgalter</p>
+      <p>Buxgalteriya, moliyaviy nazorat va kundalik ishlarni avtomatlashtirishga qiziqaman.</p>
+      <a href="#boglanish">Bog'lanish</a>
+    </section>
+
+    <section id="men-haqimda" aria-labelledby="haqimda-sarlavha">
+      <h2 id="haqimda-sarlavha">Men haqimda</h2>
+      <p>
+        Men Alavuddin Ibrohimovman. Buxgalteriya, soliq, ichki audit va moliyaviy
+        nazorat yo'nalishlariga e'tibor qarataman. 1C va Excel ko'nikmalarimni
+        rivojlantirish hamda takroriy ishlarni avtomatlashtirish ustida ishlayman.
+      </p>
+    </section>
+
+    <section id="loyihalar" aria-labelledby="loyihalar-sarlavha">
+      <h2 id="loyihalar-sarlavha">Loyihalar</h2>
+      <div class="loyiha-kartalari">
+        <article class="loyiha-kartasi" aria-labelledby="loyiha-bir">
+          <h3 id="loyiha-bir">To-Do ilovasi</h3>
+          <p>Vazifalarni qo'shish, bajarilgan deb belgilash va o'chirish uchun Android ilova va REST API.</p>
+          <p>Texnologiyalar: Kotlin, Jetpack Compose, Node.js, Express va SQLite.</p>
+        </article>
+
+        <article class="loyiha-kartasi" aria-labelledby="loyiha-ikki">
+          <h3 id="loyiha-ikki">Loyiha 2</h3>
+          <p>Joyto'ldirgich: haqiqiy loyiha nomi va qisqa tavsifi keyin qo'shiladi.</p>
+        </article>
+
+        <article class="loyiha-kartasi" aria-labelledby="loyiha-uch">
+          <h3 id="loyiha-uch">Loyiha 3</h3>
+          <p>Joyto'ldirgich: haqiqiy loyiha nomi va qisqa tavsifi keyin qo'shiladi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="boglanish" aria-labelledby="boglanish-sarlavha">
+      <h2 id="boglanish-sarlavha">Bog'lanish</h2>
+      <p>Hamkorlik va loyihalar bo'yicha bog'lanishingiz mumkin.</p>
+      <ul>
+        <li><a href="https://github.com/alavuddinibrohimov-arch">GitHub profilim</a></li>
+      </ul>
+      <p>Email va Telegram havolalari ma'lumotlar tasdiqlangandan keyin qo'shiladi.</p>
+      <form id="contact-form" aria-labelledby="form-title" aria-describedby="contact-note">
+        <h3 id="form-title">Xabar qoldirish</h3>
+        <fieldset disabled>
+          <legend class="sr-only">Bog'lanish ma'lumotlari</legend>
+          <div class="form-field">
+            <label for="contact-name">Ismingiz</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="contact-message">Xabaringiz</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="2000" required></textarea>
+          </div>
+          <button class="form-submit" type="submit">Yuborish <span aria-hidden="true">↗</span></button>
+        </fieldset>
+        <p id="contact-note" class="form-note">Demo forma: ma'lumot serverga yuborilmaydi. GitHub profilim yuqoridagi havolada.</p>
+        <p id="form-status" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Formani sinash uchun JavaScriptni yoqing. GitHub havolasi JavaScriptsiz ham ishlaydi.</p></noscript>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

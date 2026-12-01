@@ -1,0 +1,812 @@
+/* Local fonts only: no libraries, CDN or external requests. */
+:root {
+  --paper: #f7f8f4;
+  --surface: #ffffff;
+  --ink: #172b23;
+  --muted: #5b6a62;
+  --accent: #216b50;
+  --accent-hover: #174f3b;
+  --soft: #e8f0e9;
+  --line: #dde5db;
+  --radius: 20px;
+  --container: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+::selection {
+  color: var(--ink);
+  background: #d5e8da;
+}
+
+/* Keyboard users can skip the navigation. */
+body > a[href="#asosiy"] {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 20;
+  padding: 10px 16px;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 8px;
+  transform: translateY(-160%);
+}
+
+body > a[href="#asosiy"]:focus {
+  transform: translateY(0);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+nav,
+main {
+  width: min(var(--container), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 88px;
+}
+
+nav > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+nav li a:hover {
+  color: var(--accent);
+}
+
+nav li:last-child a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+main {
+  counter-reset: section;
+}
+
+section {
+  min-width: 0;
+  scroll-margin-top: 112px;
+}
+
+/* Editorial hero: a large name, with the introduction alongside it. */
+#hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  align-items: start;
+  gap: 24px 64px;
+  padding-block: 94px 112px;
+}
+
+#hero::before {
+  grid-column: 1 / -1;
+  content: "SHAXSIY PORTFOLIO";
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+#hero h1 {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  max-width: 10ch;
+  font-size: clamp(3.75rem, 7.8vw, 7rem);
+  line-height: 1.03;
+  letter-spacing: -0.065em;
+  overflow-wrap: normal;
+}
+
+#hero > p:first-of-type {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  padding: 7px 16px;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid #d7e5da;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#hero > p:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 32ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+#hero > a,
+#boglanish li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+#hero > a {
+  grid-column: 2;
+  grid-row: 4;
+  justify-self: start;
+  color: var(--surface);
+  background: var(--accent);
+}
+
+#hero > a::after,
+#boglanish li a::after {
+  content: "↗";
+  font-size: 1.15em;
+}
+
+#hero > a:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* Clear section rhythm, not a stack of identical boxes. */
+section:not(#hero) {
+  counter-increment: section;
+  border-top: 1px solid var(--line);
+}
+
+section h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+section h2::before {
+  display: block;
+  content: counter(section, decimal-leading-zero);
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+#men-haqimda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 56px;
+  padding-block: 76px 86px;
+}
+
+#men-haqimda > p {
+  max-width: 54ch;
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+#loyihalar {
+  padding-block: 76px 86px;
+}
+
+#loyihalar h2 {
+  margin-bottom: 38px;
+}
+
+.loyiha-kartalari {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  counter-reset: loyiha;
+}
+
+.loyiha-kartasi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 300px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  counter-increment: loyiha;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.loyiha-kartasi::before {
+  content: counter(loyiha, decimal-leading-zero);
+  margin-bottom: 34px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.loyiha-kartasi h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.loyiha-kartasi p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.loyiha-kartasi p + p {
+  margin-top: 20px;
+}
+
+.loyiha-kartasi:first-child {
+  border-color: #b9d0bf;
+}
+
+.loyiha-kartasi:first-child p:last-child {
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.loyiha-kartasi:not(:first-child) {
+  background: transparent;
+  border-style: dashed;
+}
+
+.loyiha-kartasi:hover {
+  border-color: #9db9a5;
+  box-shadow: 0 14px 32px rgb(23 43 35 / 5%);
+  transform: translateY(-4px);
+}
+
+/* Contact is the closing call to action. */
+#boglanish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px 56px;
+  margin-block: 10px 48px;
+  padding: 52px;
+  color: #ffffff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 26px;
+}
+
+#boglanish h2 {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+}
+
+#boglanish h2::before {
+  color: #bed8c7;
+}
+
+#boglanish > p,
+#boglanish ul {
+  grid-column: 2;
+}
+
+#boglanish > p:first-of-type {
+  max-width: 34ch;
+  color: #e3ebe5;
+  font-size: 1.1rem;
+}
+
+#boglanish ul {
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+
+#boglanish li a {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+#boglanish li a:hover {
+  background: #dfebe2;
+  transform: translateY(-2px);
+}
+
+#boglanish li a:focus-visible {
+  outline-color: #ffffff;
+}
+
+#boglanish > p:last-of-type {
+  max-width: 48ch;
+  color: #b9c9be;
+  font-size: 0.8rem;
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  nav ul {
+    gap: 6px 18px;
+  }
+
+  #hero {
+    column-gap: 36px;
+  }
+
+  .loyiha-kartalari {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loyiha-kartasi:first-child {
+    grid-column: 1 / -1;
+    min-height: 230px;
+  }
+
+  #boglanish {
+    gap: 20px 36px;
+    padding: 40px;
+  }
+}
+
+/* Phone: every block stays in the normal reading order. */
+@media (max-width: 760px) {
+  nav,
+  main {
+    width: calc(100% - 36px);
+  }
+
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    min-height: auto;
+    padding-block: 16px 10px;
+  }
+
+  nav > a {
+    font-size: 1.1rem;
+  }
+
+  nav ul {
+    width: 100%;
+    gap: 2px 20px;
+  }
+
+  nav li a {
+    font-size: 0.82rem;
+  }
+
+  section {
+    scroll-margin-top: 180px;
+  }
+
+  #hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 58px 64px;
+  }
+
+  #hero::before,
+  #hero h1,
+  #hero > p:first-of-type,
+  #hero > p:nth-of-type(2),
+  #hero > a {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #hero::before {
+    margin-bottom: 0;
+  }
+
+  #hero h1 {
+    max-width: 11ch;
+    font-size: clamp(3.15rem, 11vw, 5.5rem);
+  }
+
+  #hero > p:nth-of-type(2) {
+    max-width: 43ch;
+    font-size: 1rem;
+  }
+
+  #hero > a {
+    margin-top: 2px;
+  }
+
+  #men-haqimda {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 52px 58px;
+  }
+
+  #men-haqimda > p {
+    padding-top: 0;
+  }
+
+  #loyihalar {
+    padding-block: 52px 58px;
+  }
+
+  #loyihalar h2 {
+    margin-bottom: 28px;
+  }
+
+  .loyiha-kartalari {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .loyiha-kartasi,
+  .loyiha-kartasi:first-child {
+    grid-column: auto;
+    min-height: 235px;
+    padding: 26px;
+  }
+
+  .loyiha-kartasi::before {
+    margin-bottom: 24px;
+  }
+
+  #boglanish {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 24px;
+    padding: 30px 24px;
+    border-radius: 20px;
+  }
+
+  #boglanish h2,
+  #boglanish > p,
+  #boglanish ul {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  #boglanish h2 {
+    margin-bottom: 4px;
+  }
+}
+
+/* Local-only contact form. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+#contact-form {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 20px;
+  padding: 28px;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 18px;
+}
+
+#contact-form h3 {
+  margin-bottom: 22px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+#contact-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #bac9be;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.form-submit:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  gap: 20px;
+  min-height: 50px;
+  padding: 12px 24px;
+  color: var(--surface);
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  font: 600 0.95rem/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.form-submit:hover {
+  background: var(--accent-hover);
+}
+
+fieldset:disabled .form-submit {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#contact-form .form-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+#form-status {
+  margin-top: 16px;
+  padding: 14px 16px;
+  color: var(--accent-hover);
+  background: var(--soft);
+  border: 1px solid #bfd4c5;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  #contact-form {
+    padding: 22px 18px;
+  }
+
+  #contact-form fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .form-submit {
+    justify-self: stretch;
+  }
+}
+
+/* Progressive-enhancement mobile navigation. */
+[hidden] {
+  display: none !important;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 13px;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 600 0.85rem/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 19px;
+  height: 14px;
+}
+
+.menu-icon span {
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-icon span:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 760px) {
+  .js nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 12px;
+    padding-block: 14px;
+  }
+
+  .js nav > a {
+    min-width: 0;
+  }
+
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js nav ul {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    margin-top: 4px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .js nav ul:not(.is-open) {
+    display: none;
+  }
+
+  .js nav ul.is-open {
+    display: flex;
+  }
+
+  .js nav li a {
+    display: flex;
+    min-height: 48px;
+    padding-inline: 12px;
+    border-radius: 8px;
+  }
+
+  .js nav li a:hover {
+    background: var(--soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
